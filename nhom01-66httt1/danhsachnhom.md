@@ -2,10 +2,10 @@
 
 ## 1. Thông Tin Chung
 
-- **Tên nhóm:** [Điền tên nhóm theo định dạng: `<ten-nhom>-<ten-lop>`, ví dụ: `nhom01-65cntt1`]
-- **Tên lớp học phần:** [Điền mã hoặc tên lớp học phần Quản Lý Dự Án CNTT]
-- **Tên đề tài / dự án:** [Điền tên đề tài đồ án / dự án CNTT]
-- **Giảng viên hướng dẫn:** [Điền tên giảng viên]
+- **Tên nhóm:** `nhom01-66httt1`
+- **Tên lớp học phần:** 66HTTT1 - Quản lý dự án CNTT
+- **Tên đề tài / dự án:** Hệ Thống Quản Lý Đồ Án Tốt Nghiệp Tích Hợp Mô Phỏng Và Đánh Giá Bảo Vệ Bằng LLM & RAG
+- **Giảng viên hướng dẫn:**
 
 ---
 
@@ -13,26 +13,33 @@
 
 | STT | Họ và Tên | Mã Sinh Viên | Lớp Sinh Hoạt | Vai Trò Trong Dự Án | Nhiệm Vụ Phân Công | Tỷ Lệ Đóng Góp (%) | Email |
 | :-: | :--- | :-: | :-: | :--- | :--- | :-: | :--- |
-| 1 | [Nguyễn Văn A] | [20210001] | [65CNTT1] | Nhóm trưởng (PM) | Lập Project Charter, WBS, quản lý tiến độ và điều phối nhóm | 100% | a@student.edu.vn |
-| 2 | [Trần Thị B] | [20210002] | [65CNTT1] | Thành viên (BA) | Phân tích yêu cầu, quản lý phạm vi, xây dựng tài liệu đặc tả | 100% | b@student.edu.vn |
-| 3 | [Lê Văn C] | [20210003] | [65CNTT1] | Thành viên (Dev/QA) | Ước lượng chi phí, quản lý rủi ro, kiểm thử và xây dựng demo | 100% | c@student.edu.vn |
+| 1 | Nguyễn Duy Tân | | 66HTTT1 | Nhóm trưởng (PM / BA / QA) | Điều phối nhóm, lập tổng quan & mục tiêu, cấu trúc phân rã công việc (WBS), ma trận RACI, kiểm soát phạm vi và kiểm thử tài liệu | 100% | ngtanpqkg2020@gmail.com |
+| 2 | Phạm Anh Dũng | | 66HTTT1 | Thành viên (Dev chính) | Xây dựng tuyên bố phạm vi kỹ thuật, phân tích kiến trúc hệ thống (Core Web, AI/RAG Pipeline), phát triển và đóng gói sản phẩm | 100% | |
 
 ---
 
 ## 3. Cấu Trúc Thư Mục Và Danh Mục Bàn Giao (Deliverables)
 
-Toàn bộ hồ sơ quản lý dự án và mã nguồn (nếu có) phải được đặt trong thư mục nhóm theo cấu trúc khuyến nghị:
+Toàn bộ hồ sơ quản lý dự án của nhóm được đặt trong thư mục `nhom01-66httt1/` (phần mã nguồn hiện để trống):
 
 ```text
-<ten-nhom>-<ten-lop>/
-├── danhsachnhom.md              # Tệp tin thông tin nhóm này
-├── README.md                    # (Tùy chọn) Tổng quan dự án và hướng dẫn xem tài liệu/chạy demo
-├── docs/                        # Hồ sơ quản lý dự án và báo cáo đồ án
-│   ├── 01_project_charter/      # Tôn chỉ dự án, tuyên bố phạm vi
-│   ├── 02_ke_hoach/             # WBS, biểu đồ Gantt (.mpp/.xlsx), kế hoạch chi phí và nhân lực
-│   ├── 03_giam_sat_rui_ro/      # Sổ đăng ký rủi ro, biên bản họp, báo cáo tiến độ
-│   └── baocao_doan.pdf          # Báo cáo tổng kết đồ án
-└── src/                         # (Nếu có) Mã nguồn sản phẩm / prototype minh họa
+nhom01-66httt1/
+├── danhsachnhom.md                              # Tệp tin thông tin nhóm và phân công
+├── README.md                                    # Tổng quan dự án và hướng dẫn xem tài liệu
+├── docs/                                        # Hồ sơ quản lý dự án và báo cáo đồ án
+│   ├── 01_project_charter/
+│   ├── 02_ke_hoach/
+│   └── 03_giam_sat_rui_ro/
+├── projects/                                    # Thư mục các bài tập/dự án theo học phần
+│   └── 01-nckh/                                 # Dự án 01: Đề tài NCKH của nhóm
+│       └── 01-pham-vi-du-an/                    # Hồ sơ nộp Nhiệm vụ 01 (Task 01)
+│           ├── 01_tong_quan_va_muc_tieu.md
+│           ├── 02_tuyen_bo_pham_vi.md
+│           ├── 03_wbs_phan_ra_cong_viec.md
+│           ├── 04_raci_va_kiem_soat_pham_vi.md
+│           └── tai_lieu_nckh_goc/
+│               └── Phan-tich-du-an-QLDA-LLM-RAG.md
+└── src/                                         # Để trống (chưa triển khai mã nguồn)
     ├── backend/
     ├── frontend/
     └── database/
@@ -40,15 +47,13 @@ Toàn bộ hồ sơ quản lý dự án và mã nguồn (nếu có) phải đư�
 
 ---
 
-## 4. Hướng Dẫn Mở Tài Liệu Và Thực Thi Mã Nguồn (Nếu Có)
+## 4. Hướng Dẫn Mở Tài Liệu Và Thực Thi Mã Nguồn
 
 ### 4.1. Công cụ và môi trường yêu cầu
-- Công cụ quản lý dự án: [Ví dụ: Microsoft Project, Excel, Jira, Trello, Draw.io]
-- Hệ điều hành (nếu có mã nguồn): [Ví dụ: Windows 10/11, Ubuntu 22.04]
-- Nền tảng thực thi (nếu có mã nguồn): [Ví dụ: Node.js >= 18.x, Python >= 3.10, JDK >= 17]
-- Cơ sở dữ liệu (nếu có mã nguồn): [Ví dụ: PostgreSQL 15, MySQL 8.0, MongoDB 6.0]
+- Công cụ quản lý dự án & soạn thảo tài liệu: Markdown (VS Code / GitHub), Git & GitHub.
+- Mã nguồn sản phẩm (`src/`): Hiện tại để trống theo phạm vi giai đoạn hồ sơ tài liệu.
 
-### 4.2. Các bước cài đặt và khởi chạy
-1. Bước 1: Thiết lập cấu hình môi trường (sao chép tệp cấu hình mẫu và điền tham số).
-2. Bước 2: Cài đặt các gói phụ thuộc.
-3. Bước 3: Khởi chạy ứng dụng hoặc mở tệp kế hoạch dự án tương ứng.
+### 4.2. Các bước xem tài liệu
+1. Truy cập nhánh `nhom01-66httt1` và mở thư mục `nhom01-66httt1/projects/01-nckh/01-pham-vi-du-an/`.
+2. Đọc tài liệu nền tại `tai_lieu_nckh_goc/Phan-tich-du-an-QLDA-LLM-RAG.md`.
+3. Xem lần lượt 4 tệp đặc tả phạm vi từ `01_tong_quan_va_muc_tieu.md` đến `04_raci_va_kiem_soat_pham_vi.md`.
