@@ -1,6 +1,7 @@
 # 02. Tuyên Bố Phạm Vi Dự Án (Project Scope Statement)
 
 - **Nhóm thực hiện:** `nhom01-66httt1`
+- **Người phụ trách:** Phạm Anh Dũng (`2451160762`)
 - **Tên đề tài:** Hệ Thống Quản Lý Đồ Án Tốt Nghiệp Tích Hợp Mô Phỏng Và Đánh Giá Bảo Vệ Bằng LLM & RAG
 - **Khung thời gian:** 12 tuần (03 tháng — 06 Sprint, mỗi Sprint 02 tuần)
 - **Tài liệu nền tham chiếu:** [`Phan-tich-du-an-QLDA-LLM-RAG.md`](./tai_lieu_nckh_goc/Phan-tich-du-an-QLDA-LLM-RAG.md)
@@ -70,6 +71,6 @@ Nhằm bảo vệ tiến độ 12 tuần và ngân sách API, các hạng mục 
 
 ### 3.2. Ràng buộc (Constraints)
 - **C-01 (Thời gian — Time):** Toàn bộ dự án phải hoàn tất thiết kế, phát triển, kiểm thử và triển khai Pilot trong đúng **12 tuần (6 Sprint x 2 tuần)**.
-- **C-02 (Nhân lực — Resource):** Đội ngũ thực hiện thực tế của nhóm `nhom01-66httt1` gồm **02 thành viên chính** (**Nguyễn Duy Tân** — Nhóm trưởng: PM/BA/QA và **Phạm Anh Dũng** — Dev chính: Fullstack & AI/RAG). *(Lưu ý điều chỉnh nhân sự: tài liệu đề cương ban đầu giả định khung 4 vai trò chuyên biệt; với quy mô thực tế 2 người, nhóm áp dụng chiến lược ưu tiên tuyệt đối nhóm `Must have`, dùng lại các thành phần mã nguồn mở/Managed API chuẩn và chỉ bổ sung `Should have`/`Could have` khi phần lõi đã đạt chuẩn).*
+- **C-02 (Nhân lực — Resource):** Đội ngũ thực hiện của nhóm `nhom01-66httt1` gồm **05 thành viên** (**Nguyễn Duy Tân** — Nhóm trưởng: PM/BA/QA; **Phạm Anh Dũng** — Dev chính: Kiến trúc & AI/RAG; **Vũ Lê Hoàng** — Phân tích yêu cầu & hỗ trợ phát triển; **Trịnh Quang Huy** — WBS, UI/UX & kiểm thử chức năng; **Nguyễn Thế Luân** — Kiểm soát phạm vi, dữ liệu kiểm thử & hoàn thiện tài liệu). Do các thành viên thực hiện song song với lịch học trên trường, nhóm ưu tiên hoàn thiện toàn bộ hạng mục `Must have` trước, tái sử dụng các thư viện/Managed API chuẩn và chỉ bổ sung `Should have`/`Could have` khi luồng lõi đã ổn định.
 - **C-03 (Chi phí & Hạn mức API — Cost):** Chi phí gọi API Embedding và LLM bị giới hạn trong ngân sách thử nghiệm của nhóm sinh viên; bắt buộc triển khai kiểm soát Quota (`F-18`) ngay từ giai đoạn Pilot.
-- **C-04 (Công nghệ & Bảo mật — Technology & Compliance):** Phải tách biệt rõ Core Web Backend và AI/RAG Service; tuân thủ nghiêm ngặt quy định cô lập dữ liệu Vector DB theo `project_id` và gắn nhãn miễn trừ trách nhiệm cho điểm tham khảo AI.
+- **C-04 (Công nghệ & Bảo mật — Technology & Compliance):** Phải tách biệt rõ Core Web Backend và AI/RAG Service; giới hạn tệp báo cáo tải lên ở định dạng `PDF/DOCX` có lớp văn bản (*text selectable*) dung lượng **≤ 20 MB** để đảm bảo thời gian bóc tách và đánh chỉ mục `< 60 giây`; tuân thủ nghiêm ngặt quy định cô lập dữ liệu Vector DB theo `project_id` và gắn nhãn miễn trừ trách nhiệm cho điểm tham khảo AI.
