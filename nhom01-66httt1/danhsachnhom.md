@@ -5,7 +5,7 @@
 - **Tên nhóm:** `nhom01-66httt1`
 - **Tên lớp học phần:** 66HTTT1 - Quản lý dự án CNTT
 - **Tên đề tài / dự án:** Hệ Thống Quản Lý Đồ Án Tốt Nghiệp Tích Hợp Mô Phỏng Và Đánh Giá Bảo Vệ Bằng LLM & RAG
-- **Giảng viên hướng dẫn:**
+- **Giảng viên hướng dẫn:** TS. Đỗ Oanh Cường
 
 ---
 
