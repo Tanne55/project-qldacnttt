@@ -1,0 +1,13 @@
+{
+  "name": "qldatn-core-backend",
+  "version": "0.1.0",
+  "description": "Core Web API cho He thong Quan ly Do an Tot nghiep (nhom01-66httt1)",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

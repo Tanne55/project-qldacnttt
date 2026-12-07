@@ -17,7 +17,9 @@ Dự án xây dựng nền tảng quản lý quy trình Đồ án tốt nghiệp
   - [`03_wbs_phan_ra_cong_viec.md`](./projects/01-nckh/01-pham-vi-du-an/03_wbs_phan_ra_cong_viec.md)
   - [`04_raci_va_kiem_soat_pham_vi.md`](./projects/01-nckh/01-pham-vi-du-an/04_raci_va_kiem_soat_pham_vi.md)
   - Tài liệu phân tích gốc: [`Phan-tich-du-an-QLDA-LLM-RAG.md`](./projects/01-nckh/01-pham-vi-du-an/tai_lieu_nckh_goc/Phan-tich-du-an-QLDA-LLM-RAG.md)
+- Kế hoạch & Môi trường phát triển (`docs/02_ke_hoach/`):
+  - [`git_workflow_va_moi_truong_dev.md`](./docs/02_ke_hoach/git_workflow_va_moi_truong_dev.md) *(WBS 1.1.2 — Git workflow, cấu trúc `src/` & Docker nền)*
 
 ## Trạng thái mã nguồn (`src/`)
 
-Phần mã nguồn hiện để trống trong giai đoạn hoàn thiện hồ sơ phân tích và xác định phạm vi dự án.
+Đã khởi tạo khung cấu trúc mã nguồn và Docker Compose nền cho Sprint 1 (`WBS 1.1.2` / Issue `#2`) gồm 6 dịch vụ: `postgres`, `redis`, `qdrant`, `backend` (Node.js/Express), `ai-service` (Python/FastAPI) và `frontend` (Vite). Xem hướng dẫn khởi chạy tại [`docs/02_ke_hoach/git_workflow_va_moi_truong_dev.md`](./docs/02_ke_hoach/git_workflow_va_moi_truong_dev.md).
