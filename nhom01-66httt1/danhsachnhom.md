@@ -16,8 +16,8 @@
 |  1  | Nguyễn Duy Tân  |  2451160825  |    66HTTT1    | Nhóm trưởng (PM / BA / QA) | Điều phối nhóm, lập tổng quan & mục tiêu, cấu trúc phân rã công việc (WBS), ma trận RACI, kiểm soát phạm vi và kiểm thử tài liệu |        100%        | ngtanpqkg2020@gmail.com    |
 |  2  | Phạm Anh Dũng   |  2451160762  |    66HTTT1    | Thành viên (Dev chính)     | Xây dựng tuyên bố phạm vi kỹ thuật, phân tích kiến trúc hệ thống (Core Web, AI/RAG Pipeline), phát triển và đóng gói sản phẩm    |        100%        | phamanhdungz1210@gmail.com |
 |  3  | Vũ Lê Hoàng     |  2451160784  |    66HTTT1    | Thành viên                 | Tham gia xây dựng tài liệu phạm vi dự án, phân tích yêu cầu và hỗ trợ phát triển sản phẩm                                        |        100%        |                            |
-|  4  | Trịnh Quang Huy |  2451160792  |    66HTTT1    | Thành viên                 | Tham gia xây dựng tài liệu WBS, thiết kế giao diện và kiểm thử chức năng                                                         |        100%        |                            |
-|  5  | Nguyễn Thế Luân |  2451160809  |    66HTTT1    | Thành viên                 | Tham gia kiểm soát phạm vi, chuẩn bị dữ liệu kiểm thử và hoàn thiện tài liệu dự án                                               |        100%        |                            |
+|  4  | Trịnh Quang Huy |  2451160792  |    66HTTT1    | Thành viên                 | Tham gia xây dựng tài liệu WBS, thiết kế giao diện và kiểm thử chức năng                                                         |        100%        | tocgiohuy@gmail.com           |
+|  5  | Nguyễn Thế Luân |  2451160809  |    66HTTT1    | Thành viên                 | Tham gia kiểm soát phạm vi, chuẩn bị dữ liệu kiểm thử và hoàn thiện tài liệu dự án                                               |        100%        | nguyentheluan200306@gmail.com |
 
 ---
 
