@@ -1,7 +1,8 @@
 # nhom01-66httt1 — Hệ Thống Quản Lý Đồ Án Tốt Nghiệp Tích Hợp Mô Phỏng Và Đánh Giá Bảo Vệ Bằng LLM & RAG
 
 - **Lớp học phần:** 66HTTT1 - Quản lý dự án CNTT
-- **Nhóm thực hiện:** `nhom01-66httt1` (Nguyễn Duy Tân — Nhóm trưởng, Phạm Anh Dũng — Dev chính)
+- **Giảng viên hướng dẫn:** TS. Đỗ Oanh Cường
+- **Nhóm thực hiện:** `nhom01-66httt1` — 05 thành viên (Nguyễn Duy Tân — Nhóm trưởng, Phạm Anh Dũng — Dev chính, Vũ Lê Hoàng, Trịnh Quang Huy, Nguyễn Thế Luân; xem chi tiết tại [`danhsachnhom.md`](./danhsachnhom.md))
 
 ## Tổng quan dự án
 

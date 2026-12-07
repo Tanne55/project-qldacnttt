@@ -1,6 +1,7 @@
 # 03. Cấu Trúc Phân Rã Công Việc (WBS)
 
 - **Nhóm thực hiện:** `nhom01-66httt1`
+- **Người phụ trách:** Nguyễn Duy Tân (`2451160825`), Trịnh Quang Huy (`2451160792`)
 - **Tên dự án:** Hệ Thống Quản Lý Đồ Án Tốt Nghiệp Tích Hợp Mô Phỏng Và Đánh Giá Bảo Vệ Bằng LLM & RAG
 - **Cấu trúc phân rã:** 3 cấp (Cấp 1: Dự án -> Cấp 2: Giai đoạn / Phân hệ -> Cấp 3: Gói công việc - Work Packages)
 
