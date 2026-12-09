@@ -2,7 +2,7 @@
 
 - **Lớp học phần:** 66HTTT1 - Quản lý dự án CNTT
 - **Giảng viên hướng dẫn:** TS. Đỗ Oanh Cường
-- **Nhóm thực hiện:** `nhom01-66httt1` — 04 thành viên (Nguyễn Duy Tân — Nhóm trưởng, Phạm Anh Dũng — Dev chính, Trịnh Quang Huy, Nguyễn Thế Luân; xem chi tiết tại [`danhsachnhom.md`](./danhsachnhom.md))
+- **Nhóm thực hiện:** `nhom01-66httt1` — 04 thành viên (Nguyễn Duy Tân — Nhóm trưởng, Phạm Anh Dũng — Dev chính, Nguyễn Thế Luân — Dev / BA, Trịnh Quang Huy — UI/UX / Dev / QA; xem chi tiết tại [`danhsachnhom.md`](./danhsachnhom.md))
 
 ## Tổng quan dự án
 
