@@ -3,12 +3,11 @@
 - **Nhóm thực hiện:** `nhom01-66httt1`
 - **Người phụ trách:** Nguyễn Duy Tân (`2451160825`), Nguyễn Thế Luân (`2451160809`)
 - **Tên dự án:** Hệ Thống Quản Lý Đồ Án Tốt Nghiệp Tích Hợp Mô Phỏng Và Đánh Giá Bảo Vệ Bằng LLM & RAG
-- **Thành viên tham gia (05 thành viên):**
+- **Thành viên tham gia (04 thành viên):**
   - **Nguyễn Duy Tân (`2451160825`):** Nhóm trưởng (PM / BA / QA)
   - **Phạm Anh Dũng (`2451160762`):** Thành viên (Dev chính — Kiến trúc & AI/RAG)
-  - **Vũ Lê Hoàng (`2451160784`):** Thành viên (Phạm vi, Phân tích yêu cầu & Hỗ trợ phát triển)
-  - **Trịnh Quang Huy (`2451160792`):** Thành viên (WBS, Thiết kế giao diện & Kiểm thử chức năng)
-  - **Nguyễn Thế Luân (`2451160809`):** Thành viên (Kiểm soát phạm vi, Dữ liệu kiểm thử & Hoàn thiện tài liệu)
+  - **Trịnh Quang Huy (`2451160792`):** Thành viên (WBS, Thiết kế giao diện UI/UX, Hỗ trợ phát triển Core Web & Kiểm thử chức năng)
+  - **Nguyễn Thế Luân (`2451160809`):** Thành viên (Phân tích yêu cầu SRS, Kiểm soát phạm vi, Hỗ trợ luồng dữ liệu/import, Dữ liệu kiểm thử & Hoàn thiện tài liệu)
 
 ---
 
@@ -22,39 +21,39 @@
 
 ### Bảng phân công RACI ánh xạ theo WBS
 
-| Mã WBS | Tên gói công việc (Work Package) | Nguyễn Duy Tân<br>*(Nhóm trưởng - PM/BA/QA)* | Phạm Anh Dũng<br>*(Dev chính)* | Vũ Lê Hoàng<br>*(BA / Hỗ trợ Dev)* | Trịnh Quang Huy<br>*(UI/UX / QA)* | Nguyễn Thế Luân<br>*(Phạm vi / Test Data)* | Bên liên quan<br>*(GVHD / Khoa / Pilot)* |
-| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1.1.1** | Xác định phạm vi, mục tiêu SMART & kế hoạch WBS/RACI | **A / R** | **R** | **R** | **R** | **R** | **I** |
-| **1.1.2** | Thiết lập môi trường phát triển, Git workflow & Docker nền | **A** | **R** | **C** | **I** | **I** | **I** |
-| **1.1.3** | Giám sát tiến độ Sprint, quản lý rủi ro & kiểm soát thay đổi | **A / R** | **C** | **I** | **I** | **R** | **I** |
-| **1.2.1** | Đặc tả yêu cầu chi tiết (SRS) & chuẩn hóa Rubric/Quy chế mẫu | **A / R** | **C** | **R** | **C** | **R** | **C** |
-| **1.2.2** | Thiết kế kiến trúc tổng thể, CSDL quan hệ & Schema Vector DB | **A** | **R** | **C / R** | **I** | **I** | **I** |
-| **1.2.3** | Thiết kế giao diện UI/UX (Wireframe & luồng 3 vai trò) | **A** | **C** | **C** | **R** | **C** | **C** |
-| **1.3.1** | Xác thực, phân quyền RBAC (`F-01`) | **A** | **R** | **R** | **C** | **I** | **I** |
-| **1.3.2** | Quản lý đợt ĐATN & Import CSV (`F-02`) | **A** | **R** | **R** | **C** | **C** | **C** |
-| **1.3.3** | Đăng ký, phân công GVHD & duyệt đề tài (`F-03`) | **A** | **R** | **R** | **C** | **I** | **C** |
-| **1.3.4** | Nộp tài liệu báo cáo & quản lý phiên bản (`F-05`) | **A** | **R** | **R** | **C** | **I** | **I** |
-| **1.3.5** | Quản lý tiến độ, lịch hội đồng & thông báo (`F-04`, `F-06`, `F-07`) | **A** | **R** | **R** | **C** | **I** | **C** |
-| **1.4.1** | Pipeline bóc tách PDF/DOCX & hàng đợi bất đồng bộ (`F-08`, `NF-01`) | **A** | **R** | **C** | **I** | **C** | **I** |
-| **1.4.2** | Bộ Chunking, Embedding & Vector DB cô lập `project_id` (`F-09`, `NF-03`) | **A** | **R** | **C** | **I** | **I** | **I** |
-| **1.4.3** | Quản lý & index kho tri thức chuẩn Khoa (`F-10`) | **A / C** | **R** | **C** | **I** | **R** | **C** |
-| **1.4.4** | Bộ truy xuất ngữ cảnh RAG Retriever kèm trích dẫn (`F-11`) | **A** | **R** | **C** | **I** | **I** | **I** |
-| **1.5.1** | Phiên hỏi–đáp mô phỏng Streaming & follow-up (`F-12`, `F-13`, `NF-02`) | **A** | **R** | **C** | **R** | **I** | **I** |
-| **1.5.2** | Module chấm điểm Rubric, lỗ hổng & Guardrails (`F-14`, `NF-04`) | **A / C** | **R** | **C** | **C** | **C** | **C** |
-| **1.5.3** | Lưu lịch sử phiên thi, xuất báo cáo & tiện ích GV (`F-15`, `F-16`, `F-17`) | **A** | **R** | **R** | **R** | **I** | **I** |
-| **1.5.4** | Quản lý Quota, Dashboard Admin, Retry & Feedback (`F-18`, `F-19`, `F-20`, `NF-05`) | **A** | **R** | **R** | **R** | **I** | **I** |
-| **1.6.1** | Unit Test & Integration Test luồng lõi và RAG (`TD-01`) | **A / R** | **R** | **C** | **R** | **R** | **I** |
-| **1.6.2** | Gold Dataset (15–20 báo cáo) & đánh giá chất lượng AI Eval (`TD-02`) | **A / R** | **C / R** | **C** | **I** | **R** | **C** |
-| **1.6.3** | Kiểm thử tải (30–50 user đồng thời) & đo chi phí token (`TD-03`) | **A / R** | **R** | **C** | **R** | **C** | **I** |
-| **1.6.4** | Tổ chức UAT, đóng gói Docker/CI, triển khai Pilot & HDSD (`TD-04..TD-06`) | **A / R** | **R** | **C** | **R** | **R** | **C / I** |
+| Mã WBS | Tên gói công việc (Work Package) | Nguyễn Duy Tân<br>*(Nhóm trưởng - PM/BA/QA)* | Phạm Anh Dũng<br>*(Dev chính)* | Trịnh Quang Huy<br>*(UI/UX / Hỗ trợ Dev / QA)* | Nguyễn Thế Luân<br>*(BA / Phạm vi / Test Data)* | Bên liên quan<br>*(GVHD / Khoa / Pilot)* |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: |
+| **1.1.1** | Xác định phạm vi, mục tiêu SMART & kế hoạch WBS/RACI | **A / R** | **R** | **R** | **R** | **I** |
+| **1.1.2** | Thiết lập môi trường phát triển, Git workflow & Docker nền | **A** | **R** | **C** | **I** | **I** |
+| **1.1.3** | Giám sát tiến độ Sprint, quản lý rủi ro & kiểm soát thay đổi | **A / R** | **C** | **I** | **R** | **I** |
+| **1.2.1** | Đặc tả yêu cầu chi tiết (SRS) & chuẩn hóa Rubric/Quy chế mẫu | **A / R** | **C** | **C** | **R** | **C** |
+| **1.2.2** | Thiết kế kiến trúc tổng thể, CSDL quan hệ & Schema Vector DB | **A** | **R** | **C** | **C** | **I** |
+| **1.2.3** | Thiết kế giao diện UI/UX (Wireframe & luồng 3 vai trò) | **A** | **C** | **R** | **C** | **C** |
+| **1.3.1** | Xác thực, phân quyền RBAC (`F-01`) | **A** | **R** | **R** | **I** | **I** |
+| **1.3.2** | Quản lý đợt ĐATN & Import CSV (`F-02`) | **A** | **R** | **C** | **R** | **C** |
+| **1.3.3** | Đăng ký, phân công GVHD & duyệt đề tài (`F-03`) | **A** | **R** | **R** | **C** | **C** |
+| **1.3.4** | Nộp tài liệu báo cáo & quản lý phiên bản (`F-05`) | **A** | **R** | **C** | **R** | **I** |
+| **1.3.5** | Quản lý tiến độ, lịch hội đồng & thông báo (`F-04`, `F-06`, `F-07`) | **A** | **R** | **R** | **C** | **C** |
+| **1.4.1** | Pipeline bóc tách PDF/DOCX & hàng đợi bất đồng bộ (`F-08`, `NF-01`) | **A** | **R** | **I** | **C** | **I** |
+| **1.4.2** | Bộ Chunking, Embedding & Vector DB cô lập `project_id` (`F-09`, `NF-03`) | **A** | **R** | **I** | **C** | **I** |
+| **1.4.3** | Quản lý & index kho tri thức chuẩn Khoa (`F-10`) | **A / C** | **R** | **I** | **R** | **C** |
+| **1.4.4** | Bộ truy xuất ngữ cảnh RAG Retriever kèm trích dẫn (`F-11`) | **A** | **R** | **I** | **C** | **I** |
+| **1.5.1** | Phiên hỏi–đáp mô phỏng Streaming & follow-up (`F-12`, `F-13`, `NF-02`) | **A** | **R** | **R** | **I** | **I** |
+| **1.5.2** | Module chấm điểm Rubric, lỗ hổng & Guardrails (`F-14`, `NF-04`) | **A / C** | **R** | **C** | **C** | **C** |
+| **1.5.3** | Lưu lịch sử phiên thi, xuất báo cáo & tiện ích GV (`F-15`, `F-16`, `F-17`) | **A** | **R** | **R** | **C** | **I** |
+| **1.5.4** | Quản lý Quota, Dashboard Admin, Retry & Feedback (`F-18`, `F-19`, `F-20`, `NF-05`) | **A** | **R** | **R** | **C** | **I** |
+| **1.6.1** | Unit Test & Integration Test luồng lõi và RAG (`TD-01`) | **A / R** | **R** | **R** | **R** | **I** |
+| **1.6.2** | Gold Dataset (15–20 báo cáo) & đánh giá chất lượng AI Eval (`TD-02`) | **A / R** | **C / R** | **I** | **R** | **C** |
+| **1.6.3** | Kiểm thử tải (30–50 user đồng thời) & đo chi phí token (`TD-03`) | **A / R** | **R** | **R** | **C** | **I** |
+| **1.6.4** | Tổ chức UAT, đóng gói Docker/CI, triển khai Pilot & HDSD (`TD-04..TD-06`) | **A / R** | **R** | **R** | **R** | **C / I** |
 
-> **Nguyên tắc phối hợp nhóm 5 người:** Nhóm trưởng (**Nguyễn Duy Tân**) điều phối chung, chịu trách nhiệm quản lý phạm vi, tổng quan/mục tiêu, WBS/RACI, QA/AI Eval và điều phối UAT; Dev chính (**Phạm Anh Dũng**) chủ trì tuyên bố phạm vi kỹ thuật, thiết kế kiến trúc hệ thống (Core Web, AI/RAG Pipeline), phát triển và đóng gói sản phẩm; **Vũ Lê Hoàng** phối hợp xây dựng tài liệu phạm vi, phân tích yêu cầu và hỗ trợ phát triển phần mềm; **Trịnh Quang Huy** tham gia xây dựng WBS, thiết kế giao diện UI/UX và kiểm thử chức năng; **Nguyễn Thế Luân** tham gia kiểm soát phạm vi, chuẩn bị dữ liệu kiểm thử và hoàn thiện tài liệu dự án. Mọi thay đổi đều được review chéo trước khi merge vào nhánh nhóm.
+> **Nguyên tắc phối hợp nhóm 4 người:** Nhóm trưởng (**Nguyễn Duy Tân**) điều phối chung, chịu trách nhiệm quản lý phạm vi, phân tích yêu cầu (BA), tổng quan/mục tiêu, WBS/RACI, QA/AI Eval và điều phối UAT; Dev chính (**Phạm Anh Dũng**) chủ trì tuyên bố phạm vi kỹ thuật, thiết kế kiến trúc hệ thống (Core Web, AI/RAG Pipeline), phát triển lõi và đóng gói sản phẩm; **Trịnh Quang Huy** tham gia xây dựng WBS, thiết kế giao diện UI/UX, hỗ trợ phát triển giao diện & các module Core Web/LLM UI và kiểm thử chức năng; **Nguyễn Thế Luân** phối hợp phân tích yêu cầu chi tiết (SRS), kiểm soát phạm vi, hỗ trợ phát triển các luồng dữ liệu/import/nộp báo cáo, chuẩn bị dữ liệu kiểm thử (Gold Dataset) và hoàn thiện tài liệu dự án. Mọi thay đổi đều được review chéo trước khi merge vào nhánh nhóm.
 
 ---
 
 ## 2. Quy Trình Đề Xuất, Đánh Giá Tác Động Và Phê Duyệt Thay Đổi Phạm Vi
 
-Để tránh tình trạng phình to phạm vi (*Scope Creep*) làm ảnh hưởng tới hạn chót **12 tuần** với nhân lực **05 thành viên**, mọi đề xuất chỉnh sửa/bổ sung tính năng so với *Project Scope Statement* (`02_tuyen_bo_pham_vi.md`) đều phải đi qua quy trình kiểm soát thay đổi (**Change Control Process**) gồm 5 bước:
+Để tránh tình trạng phình to phạm vi (*Scope Creep*) làm ảnh hưởng tới hạn chót **12 tuần** với nhân lực **04 thành viên**, mọi đề xuất chỉnh sửa/bổ sung tính năng so với *Project Scope Statement* (`02_tuyen_bo_pham_vi.md`) đều phải đi qua quy trình kiểm soát thay đổi (**Change Control Process**) gồm 5 bước:
 
 ### Bước 1: Đề xuất yêu cầu thay đổi (Submit Change Request - CR)
 - Bất kỳ thành viên nào (hoặc góp ý từ Giảng viên/người dùng Pilot) khi muốn thêm tính năng mới, sửa luồng nghiệp vụ hoặc thay đổi ràng buộc kỹ thuật phải ghi nhận bằng **Phiếu yêu cầu thay đổi (CR)** (mẫu ở Mục 3), nêu rõ lý do, mô tả thay đổi và mức độ cấp thiết.
