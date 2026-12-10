@@ -131,6 +131,38 @@ Từ $E_{\text{dự án}} = 431.0\text{ giờ}$ và $SD_{\text{dự án}} = \sqr
 
 > **Ghi nhận bàn giao sang Tệp `03_danh_gia_va_can_bang_nguon_luc.md`:** Ở cấp độ toàn dự án 12 tuần và giai đoạn thi cuối kỳ (`Sprint 5–6`), tổng tải của cả 4 thành viên đều an toàn. Tuy nhiên, nếu giữ nguyên phân bổ thô theo RACI gốc, **Phạm Anh Dũng** bị vượt ngưỡng ở **Sprint 3–4 (`114.0%`)** vì là điểm nghẽn đơn điểm (SPOF) kỹ năng `S05` (AI/RAG/LLM), trong khi **Nguyễn Thế Luân (`58.3%`)** và **Trịnh Quang Huy (`37.8%`)** đều còn dư công suất cùng thời điểm. Tệp `03` cần thực hiện *Resource Leveling* và thiết lập cơ chế *Pair-Work / Backup* để kéo tải của Dũng ở Sprint 3–4 xuống dưới `85%`.
 
+### 2.5. Giải trình Cơ sở ước lượng (Basis of Estimates) & Cảnh báo rủi ro độ bất định cao (`C06`, `C07`)
+
+Để đảm bảo mọi con số `O, M, P` đều có căn cứ định lượng rõ ràng (không điền số tròn cảm tính) và nhận diện sớm các gói có độ bất định cao (`SD >= 3.00h` hoặc biên độ `P - O >= 18h`), bảng dưới đây giải trình cơ sở ước lượng và mức cảnh báo rủi ro cho toàn bộ **23 gói công việc WBS Cấp 3**:
+
+| Mã WBS | Issue | `P - O` (`giờ`) | `SD` (`sigma`) | Mức rủi ro tiến độ | Cơ sở ước lượng định lượng (Basis of Estimates) & Ghi chú kiểm soát |
+| :---: | :---: | :---: | :---: | :---: | :--- |
+| **1.1.1** | `#1` | `8h` | `1.33` | Thấp | Thực tế hoàn thành bộ 04 tài liệu phạm vi Task 01 (~25 trang Markdown, 23 gói WBS, bảng RACI 4 thành viên) + 1 vòng review đồng bộ nhân sự. |
+| **1.1.2** | `#2` | `8h` | `1.33` | Thấp | Thực tế cấu hình `src/docker-compose.yml` (6 container: Postgres 16, Redis 7, Qdrant, Backend, AI Service, Frontend), `init.sql` (5 bảng nền) và tài liệu Git workflow (`f25e9a6`). |
+| **1.1.3** | `#3` | `12h` | `2.00` | Trung bình | Định mức điều phối Agile xuyên suốt 6 Sprint: `2 buổi họp/Sprint × 6 Sprint` (Sprint Planning & Review/Retro) + theo dõi sổ rủi ro, cập nhật GitHub Projects và xử lý phiếu CR (`~4.0h/Sprint`). |
+| **1.2.1** | `#4` | `14h` | `2.33` | Trung bình | Đặc tả SRS cho 20 yêu cầu chức năng (`F-01..F-20`), 7 yêu cầu phi chức năng (`NF-01..NF-07`), luồng 3 vai trò và chuẩn hóa 1–2 bộ Rubric/Quy chế mẫu của Khoa thành cấu trúc tiêu chí JSON. |
+| **1.2.2** | `#5` | `14h` | `2.33` | Trung bình | Thiết kế kiến trúc tách biệt Core Web (`:4000`) ↔ AI Service (`:8000`), ERD CSDL quan hệ (8–10 bảng nghiệp vụ mở rộng từ 5 bảng nền), hợp đồng REST/SSE API và Qdrant Payload Schema (`project_id`, `doc_type`, `page_number`). |
+| **1.2.3** | `#6` | `14h` | `2.33` | Trung bình | Thiết kế Wireframe/UI Responsive cho ~12–14 màn hình thuộc 3 vai trò (`Student`, `Lecturer`, `Admin`), trọng tâm là màn hình phòng thi mô phỏng Streaming và báo cáo chấm điểm Rubric. |
+| **1.3.1** | `#7` | `8h` | `1.33` | Thấp | Xây dựng 4 API Auth (Login, Register/Seed, Refresh JWT, Profile), middleware phân quyền RBAC 3 vai trò trên Express và màn hình đăng nhập/bảo vệ route trên Vite. |
+| **1.3.2** | `#8` | `14h` | `2.33` | Trung bình | CRUD đợt đồ án + parser CSV/Excel nhập danh sách 100–300 SV/GV kèm kiểm tra trùng mã SV/email, báo lỗi từng dòng và giao diện quản trị đợt ĐATN. |
+| **1.3.3** | `#9` | `14h` | `2.33` | Trung bình | Máy trạng thái đề tài (`Draft → Pending → Approved / Revision Requested`), 5 REST endpoints đăng ký/phân công GVHD/duyệt đề tài kèm lịch sử nhận xét và 3 màn hình nghiệp vụ. |
+| **1.3.4** | `#10` | `14h` | `2.33` | Trung bình | Upload multipart tệp `PDF/DOCX <= 20 MB`, kiểm tra MIME/checksum `SHA-256`, quản lý phiên bản (`v1, v2...`), lưu trữ file và bắn sự kiện sang Redis Queue kích hoạt index RAG. |
+| **1.3.5** | `#11` | `14h` | `2.33` | Trung bình | 3 module mức `Should/Could`: nhật ký mốc tiến độ tuần (`F-04`), xếp lịch tiểu ban/nhập điểm hội đồng (`F-06`) và thông báo in-app/email cơ bản (`F-07`, cắt giảm nếu thiếu giờ). |
+| **1.4.1** | `#12` | **`18h`** | **`3.00`** | **⚠️ Cao (`C06`)** | Worker bất đồng bộ trên Redis Queue + parser PDF/DOCX tiếng Việt dài `50–100 trang` hoàn thành `< 60s` (`NF-01`). *Rủi ro:* Lỗi font Unicode tổ hợp, bảng biểu phức tạp làm tăng thời gian xử lý `P = 32h`. |
+| **1.4.2** | `#13` | **`18h`** | **`3.00`** | **⚠️ Cao (`C06`)** | Thuật toán semantic/recursive chunking giữ số trang/đề mục, gọi `text-embedding-3-small` theo batch và lưu Qdrant kèm bộ lọc bắt buộc `project_id` (`NF-03`, 0 ca rò rỉ chéo). *Rủi ro:* Tinh chỉnh kích thước chunk & overlap. |
+| **1.4.3** | `#14` | `14h` | `2.33` | Trung bình | CRUD & pipeline lập chỉ mục riêng cho kho tri thức chuẩn của Khoa (Quy chế ĐATN, khung Rubric chấm điểm theo chuyên ngành) dùng chung cho các phiên đánh giá. |
+| **1.4.4** | `#15` | **`18h`** | **`3.00`** | **⚠️ Cao (`C06`)** | Kết hợp truy vấn ngữ nghĩa (`Top-K = 5–6`) trên cả collection báo cáo SV (`project_id`) lẫn collection Rubric Khoa, chuẩn hóa trích dẫn nguồn `[Trang x, Mục y]`. *Rủi ro:* Độ chính xác truy xuất trên câu hỏi tổng hợp. |
+| **1.5.1** | `#16` | **`18h`** | **`3.00`** | **⚠️ Cao (`C06`)** | Luồng phỏng vấn hội đồng AI qua SSE Streaming đạt `TTFT <= 2.5s` (`NF-02`), quản lý ngữ cảnh hội thoại nhiều lượt để sinh câu hỏi xoáy sâu (*follow-up*) và cấu hình 3 mức độ khó (`F-12`). *Rủi ro:* Xử lý đứt kết nối stream & độ trễ mạng. |
+| **1.5.2** | `#17` | **`18h`** | **`3.00`** | **⚠️ Cao (`C06`)** | Thiết kế System Prompt chấm điểm từng tiêu chí Rubric, ép đầu ra JSON Schema chặt chẽ, chỉ ra lỗ hổng kèm trích dẫn trang và bộ lọc *Prompt Injection* cơ bản (`NF-04`). *Rủi ro:* LLM trả sai schema hoặc chấm lệch thang điểm. |
+| **1.5.3** | `#18` | `14h` | `2.33` | Trung bình | Lưu transcript phiên hỏi–đáp & bảng điểm JSON vào PostgreSQL, xuất báo cáo luyện tập ra PDF/Markdown (`F-15`), chia sẻ link cho GVHD (`F-16`) và gợi ý câu hỏi phản biện (`F-17`). |
+| **1.5.4** | `#19` | `14h` | `2.33` | Trung bình | Bộ đếm giới hạn `3 phiên/ngày` & `8.000 token/phiên` (`F-18`), cơ chế Exponential Backoff Retry/Timeout & Audit Log (`NF-05`), màn hình Admin Dashboard thống kê token (`F-19`) và nút Thumbs Up/Down (`F-20`). |
+| **1.6.1** | `#20` | `14h` | `2.33` | Trung bình | Viết ~35–45 test cases tự động (Jest/Supertest cho RBAC, đề tài, versioning; Pytest + Mock LLM cho parser, bộ lọc cô lập `project_id` trên Qdrant và schema JSON). |
+| **1.6.2** | `#21` | **`18h`** | **`3.00`** | **⚠️ Cao (`C06`)** | Thu thập, ẩn danh & làm sạch `15–20 báo cáo ĐATN mẫu`, lập bộ câu hỏi/điểm tham chiếu và chạy `5 vòng` đánh giá độ bám sát (*Faithfulness*) / tinh chỉnh prompt. *Rủi ro:* Thời gian làm sạch dữ liệu PDF thực tế và tinh chỉnh giảm ảo giác. |
+| **1.6.3** | `#22` | `14h` | `2.33` | Trung bình | Viết kịch bản `k6` / `Locust` giả lập `30–50 người dùng đồng thời` nộp file và mở phiên Streaming, đo độ trễ hàng đợi Redis, RAM container và thống kê chi phí token thực tế/phiên. |
+| **1.6.4** | `#23` | **`22h`** | **`3.67`** | **⚠️ Rất cao (`C06`)** | Đóng gói hoàn chỉnh Docker Compose + GitHub Actions CI, triển khai máy chủ Pilot, điều phối UAT với `10–15 SV` & `3–5 GV`, vá lỗi UX/Prompt phát sinh, viết HDSD 3 vai trò, báo cáo tổng kết NCKH & slide bảo vệ. *Rủi ro:* Phụ thuộc lịch rảnh người dùng UAT và trùng kỳ thi cuối kỳ (`S5–6`). |
+
+> **Tổng hợp cảnh báo rủi ro tiến độ (`C06`):** Có **07/23 gói công việc** mang độ bất định cao (`SD >= 3.00h`, biên độ `P - O` từ `18h` đến `22h`), gồm: `1.4.1`, `1.4.2`, `1.4.4`, `1.5.1`, `1.5.2`, `1.6.2` (`SD = 3.00h`) và cao nhất là `1.6.4` (`SD = 3.67h`). Nhóm kiểm soát nhóm gói này bằng **Quỹ dự phòng rủi ro 15% (`64.65h`)**, bố trí **Pair Work chống SPOF** ở Tệp `03` và giữ tải cơ sở ở `Sprint 5–6` dưới `67%` để tạo đệm hấp thụ trễ hạn.
+
 ---
 
 ## 3. Dự Toán Chi Phí Hạ Tầng, Phần Mềm & Dịch Vụ AI API (Chi Phí Thực Chi — Out-of-Pocket)
