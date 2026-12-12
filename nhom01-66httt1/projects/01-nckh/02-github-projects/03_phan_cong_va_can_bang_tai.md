@@ -72,3 +72,11 @@
 - **Kỷ luật đồng bộ Git ↔ GitHub Projects:**
   - Mọi commit tính năng/tài liệu đều gắn mã tham chiếu WBS hoặc `#Issue` (ví dụ: `feat(nhom01-66httt1): [wbs-1.1.2] ... (#2)`) để GitHub tự động liên kết lịch sử code vào dòng thời gian của Issue.
   - Cuối mỗi Sprint (2 tuần/lần), nhóm họp rà soát các mục `- [ ]` *Acceptance Criteria* trực tiếp trên View **Board** và **Issues creator** (`Table View`) để điều tiết sớm nếu có thành viên vướng lịch thi học kỳ.
+
+### 3.3. Kết quả rà soát phân công `Assignees` & xác nhận cân bằng tải 23 Issues
+- **Người thực hiện rà soát:** Phạm Anh Dũng (`2451160762` — `@AnhDungz6`)
+- **Kết quả đối chiếu thực tế:**
+  - `23/23` GitHub Issues (`#1`–`#23`) đều đã có `Lead R` và `Assignees` phối hợp khớp 1-1 với Ma trận RACI (`04_raci_va_kiem_soat_pham_vi.md`).
+  - Tổng giờ phân bổ của 4 thành viên (`97.5h + 124.5h + 109.0h + 100.0h = 431.0h`) khớp chính xác 100% với tổng `Estimate` PERT ở Task 03.
+  - Đã xác nhận `0/4` thành viên vượt trần `100%` ở tất cả 3 giai đoạn; chênh lệch `Utilization %` toàn dự án giữa thành viên cao nhất (`73.4%`) và thấp nhất (`69.1%`) đạt `4.3%` (`<= 20%`).
+  - Đã bố trí cặp *Pair Work / Backup* cho các Issue rủi ro `SPOF` (`#12`, `#13`, `#15`, `#16`, `#17`).
