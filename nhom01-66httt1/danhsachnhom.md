@@ -49,8 +49,8 @@ nhom01-66httt1/
 │       │   └── images/                                  # Ảnh chụp trực quan các Views & Issue mẫu
 │       │       ├── board_view.png
 │       │       ├── table_view.png
-│       │       ├── roadmap_view.png
-│       │       └── issue_review_sample.png
+│       │       ├── milestones_view.png
+│       │       └── issue_sample.png
 │       └── 03-uoc-luong-nguon-luc/                      # Nhiệm vụ 03: Ước lượng PERT & Đánh giá nguồn lực
 │           ├── 01_co_cau_va_nang_luc_nguon_luc.md
 │           ├── 02_bang_uoc_luong_pert_wbs.md
