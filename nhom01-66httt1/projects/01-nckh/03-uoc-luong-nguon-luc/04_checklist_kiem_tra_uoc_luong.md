@@ -27,7 +27,7 @@
     2. *Thiết lập môi trường Git workflow & Docker Compose 6 dịch vụ:* Gói `1.1.2` (`#2` — `E = 12.0h`).
     3. *Thu thập, ẩn danh, làm sạch 15–20 báo cáo mẫu (Gold Dataset) & 5 vòng tinh chỉnh prompt:* Gói `1.6.2` (`#21` — `E = 25.0h`) và kho Rubric Khoa `1.4.3` (`#14` — `E = 15.0h`).
     4. *Tích hợp liên dịch vụ Core Web (`:4000`) ↔ AI Service (`:8000`) ↔ Qdrant/Redis, kiểm thử & sửa lỗi (bug fixing):* Tính trong `1.4.1`–`1.5.4`, kiểm thử tự động `1.6.1` (`#20` — `E = 19.0h`) và kiểm thử tải `1.6.3` (`#22` — `E = 15.0h`).
-    5. *Tổ chức UAT Pilot, viết HDSD 3 vai trò, viết báo cáo tổng kết NCKH & chuẩn bị slide bảo vệ:* Gói `1.6.4` (`#23` — `E = 29.0h`).
+    5. *Tổ chức UAT Pilot, viết HDSD 3 vai trò, viết báo cáo tổng kết NCKH, chuẩn bị slide và kịch bản bảo vệ:* Gói `1.6.4` (`#23` — `E = 29.0h`).
 
 - [x] **C03.** Tuyệt đối không đưa hạng mục thuộc danh sách **Out-of-Scope** (Task 01) vào bảng ước lượng.
   - **Minh chứng / Vị trí đối chiếu:** Đã rà soát toàn bộ 23 dòng ước lượng nhân sự & dự toán hạ tầng/API trong [`02_bang_uoc_luong_pert_wbs.md`](./02_bang_uoc_luong_pert_wbs.md) đối chiếu với **Mục 2.2 (`W-01`..`W-06`)** của [`../01-pham-vi-du-an/02_tuyen_bo_pham_vi.md`](../01-pham-vi-du-an/02_tuyen_bo_pham_vi.md): **0 giờ công và 0 VNĐ** dành cho Voice/Video/Avatar 3D (`W-01`), Code Execution Sandbox (`W-02`), chống đạo văn Internet (`W-03`), tích hợp ERP/SSO hai chiều (`W-04`), Mobile Native / Multi-tenant SaaS (`W-05`) hay thuê GPU để tự train/fine-tune LLM riêng (`W-06`).

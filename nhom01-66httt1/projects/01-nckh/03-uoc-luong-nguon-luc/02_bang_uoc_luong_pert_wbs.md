@@ -47,7 +47,7 @@ Khi tổng hợp ở **cấp WBS bậc 2** và **cấp toàn dự án** *(theo g
 3. **Tích hợp liên dịch vụ Core Web (`:4000`) ↔ AI/RAG Service (`:8000`) ↔ Qdrant/Redis & gỡ lỗi chéo:** Tính gộp trong các gói `1.4.1`–`1.5.4` và kiểm chứng tích hợp ở gói `1.6.1` (`19.0h`).
 4. **Thu thập, làm sạch 15–20 báo cáo mẫu (Gold Dataset) & tinh chỉnh Prompt chống ảo giác:** Gộp vào gói `1.6.2` (`25.0h`).
 5. **Kiểm thử tải 30–50 người dùng đồng thời & tối ưu chi phí token:** Gộp vào gói `1.6.3` (`15.0h`).
-6. **Điều phối UAT Pilot (10–15 SV, 3–5 GV), sửa lỗi UX/Prompt, hoàn thiện Docker/CI, viết tài liệu HDSD & báo cáo tổng kết NCKH:** Gộp vào gói `1.6.4` (`29.0h`).
+6. **Điều phối UAT Pilot (10–15 SV, 3–5 GV), sửa lỗi UX/Prompt, hoàn thiện Docker/CI, viết tài liệu HDSD, viết báo cáo tổng kết NCKH, chuẩn bị slide và kịch bản bảo vệ:** Gộp vào gói `1.6.4` (`29.0h`).
 
 ### 1.3. Quy ước quỹ dự phòng rủi ro (Contingency Reserve)
 
@@ -159,7 +159,7 @@ Từ $E_{\text{dự án}} = 431.0\text{ giờ}$ và $SD_{\text{dự án}} = \sqr
 | **1.6.1** | `#20` | `14h` | `2.33` | Trung bình | Viết ~35–45 test cases tự động (Jest/Supertest cho RBAC, đề tài, versioning; Pytest + Mock LLM cho parser, bộ lọc cô lập `project_id` trên Qdrant và schema JSON). |
 | **1.6.2** | `#21` | **`18h`** | **`3.00`** | **⚠️ Cao (`C06`)** | Thu thập, ẩn danh & làm sạch `15–20 báo cáo ĐATN mẫu`, lập bộ câu hỏi/điểm tham chiếu và chạy `5 vòng` đánh giá độ bám sát (*Faithfulness*) / tinh chỉnh prompt. *Rủi ro:* Thời gian làm sạch dữ liệu PDF thực tế và tinh chỉnh giảm ảo giác. |
 | **1.6.3** | `#22` | `14h` | `2.33` | Trung bình | Viết kịch bản `k6` / `Locust` giả lập `30–50 người dùng đồng thời` nộp file và mở phiên Streaming, đo độ trễ hàng đợi Redis, RAM container và thống kê chi phí token thực tế/phiên. |
-| **1.6.4** | `#23` | **`22h`** | **`3.67`** | **⚠️ Rất cao (`C06`)** | Đóng gói hoàn chỉnh Docker Compose + GitHub Actions CI, triển khai máy chủ Pilot, điều phối UAT với `10–15 SV` & `3–5 GV`, vá lỗi UX/Prompt phát sinh, viết HDSD 3 vai trò, báo cáo tổng kết NCKH & slide bảo vệ. *Rủi ro:* Phụ thuộc lịch rảnh người dùng UAT và trùng kỳ thi cuối kỳ (`S5–6`). |
+| **1.6.4** | `#23` | **`22h`** | **`3.67`** | **⚠️ Rất cao (`C06`)** | Đóng gói hoàn chỉnh Docker Compose + GitHub Actions CI, triển khai máy chủ Pilot, điều phối UAT với `10–15 SV` & `3–5 GV`, vá lỗi UX/Prompt phát sinh, viết HDSD 3 vai trò, báo cáo tổng kết NCKH, slide và kịch bản bảo vệ. *Rủi ro:* Phụ thuộc lịch rảnh người dùng UAT và trùng kỳ thi cuối kỳ (`S5–6`). |
 
 > **Tổng hợp cảnh báo rủi ro tiến độ (`C06`):** Có **07/23 gói công việc** mang độ bất định cao (`SD >= 3.00h`, biên độ `P - O` từ `18h` đến `22h`), gồm: `1.4.1`, `1.4.2`, `1.4.4`, `1.5.1`, `1.5.2`, `1.6.2` (`SD = 3.00h`) và cao nhất là `1.6.4` (`SD = 3.67h`). Nhóm kiểm soát nhóm gói này bằng **Quỹ dự phòng rủi ro 15% (`64.65h`)**, bố trí **Pair Work chống SPOF** ở Tệp `03` và giữ tải cơ sở ở `Sprint 5–6` dưới `67%` để tạo đệm hấp thụ trễ hạn.
 
