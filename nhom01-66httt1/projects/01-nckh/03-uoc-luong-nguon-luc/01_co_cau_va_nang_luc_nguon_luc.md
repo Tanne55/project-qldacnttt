@@ -22,9 +22,10 @@ RBS — Nguồn lực Dự án QLDA Tốt Nghiệp LLM & RAG (nhom01-66httt1)
 │   ├── 1.2 Kiến trúc, AI/RAG Pipeline & Tích hợp LLM (Tech Lead / AI-RAG Dev)
 │   ├── 1.3 Phát triển Core Web Backend, CSDL & Luồng dữ liệu (Core Web Dev)
 │   └── 1.4 Thiết kế UI/UX, Frontend Web & Kiểm thử chức năng (UI/UX / FE / QA)
-├── 2. Hạ tầng tính toán & Thiết bị (Hardware / Compute) — Đơn vị: máy / GB RAM / tháng
-│   ├── 2.1 Máy tính cá nhân của 04 thành viên (Dev, Docker, Test)
-│   └── 2.2 Hạ tầng chạy thử nghiệm Pilot (Server Khoa / VPS / Local Host)
+├── 2. Hạ tầng tính toán & Thiết bị (Hardware / Compute) — Đơn vị: máy / GB RAM / GB lưu trữ / tháng
+│   ├── 2.1 Máy tính cá nhân của 04 thành viên (CPU, RAM, GPU/VRAM tích hợp — Dev, Docker, Test)
+│   ├── 2.2 Hạ tầng Cloud / chạy thử nghiệm Pilot (Server Khoa / VPS / Local Tunnel; không cần Colab/Kaggle)
+│   └── 2.3 Hệ quản trị cơ sở dữ liệu & lưu trữ (PostgreSQL 16, Redis 7, Qdrant Vector DB, lưu trữ tệp PDF/DOCX)
 ├── 3. Phần mềm, Công cụ & Dữ liệu (Software, APIs & Data) — Đơn vị: tài khoản / token / tài liệu
 │   ├── 3.1 Nền tảng phát triển & quản trị (Git/GitHub, GitHub Projects, VS Code, Docker)
 │   ├── 3.2 Ngăn xếp công nghệ mã nguồn mở (Node.js/Express, Python/FastAPI, Vite, PostgreSQL, Redis, Qdrant)
@@ -51,23 +52,36 @@ Nhóm gồm **04 thành viên** lớp `66HTTT1`, thực hiện dự án song son
 
 Do phạm vi MVP đã loại trừ việc tự huấn luyện hoặc *fine-tune* mô hình LLM riêng (`W-06`), hệ thống sử dụng LLM và Embedding qua API nên **không yêu cầu GPU VRAM cao trên máy cá nhân**, nhưng cần đủ CPU/RAM để chạy 6 container Docker nền (`postgres`, `redis`, `qdrant`, `backend`, `ai-service`, `frontend`).
 
-| Mã TB | Thành phần hạ tầng | Số lượng | Cấu hình yêu cầu / Hiện có | Đơn vị đo | Ghi chú sử dụng |
+| Mã TB | Thành phần hạ tầng | Số lượng | Cấu hình yêu cầu / Hiện có | Đơn vị đo | Ghi chú sử dụng & Giới hạn |
 | :---: | :--- | :---: | :--- | :---: | :--- |
-| `HW-01` | Laptop cá nhân thành viên (`4 máy`) | `4` | CPU ≥ 4 nhân, RAM `16 GB` *(tối thiểu `8 GB` nếu chạy tách service)*, SSD trống ≥ `30 GB`, Windows 10/11 + WSL2 | Máy / GB RAM | Lập trình, chạy `docker compose`, kiểm thử cục bộ |
-| `HW-02` | Hạ tầng chạy Pilot / Staging (`Sprint 6`) | `1` | VPS hoặc máy chủ Khoa: `2–4 vCPU`, `4–8 GB RAM`, `40–60 GB SSD`, Ubuntu 22.04 + Docker | Tháng thuê / vCPU / GB RAM | Triển khai UAT cho `10–15` SV & `3–5` GV, Load Test `30–50` user |
+| `HW-01` | Laptop cá nhân thành viên (`4 máy`) | `4` | CPU ≥ 4 nhân, RAM `16 GB` *(tối thiểu `8 GB` nếu chạy tách service)*, GPU tích hợp *(không yêu cầu GPU rời/VRAM cao do gọi LLM qua API)*, SSD trống ≥ `30 GB`, Windows 10/11 + WSL2 | Máy / GB RAM | Lập trình, chạy `docker compose` (`~2–3 GB RAM` cho 6 container), kiểm thử cục bộ |
+| `HW-02` | Hạ tầng Cloud / Pilot / Staging (`Sprint 6`) | `1` | VPS hoặc máy chủ Khoa: `2–4 vCPU`, `4–8 GB RAM`, `40–60 GB SSD`, Ubuntu 22.04 + Docker *(không cần GPU Colab/Kaggle do không train/fine-tune theo `W-06`)* | Tháng thuê / vCPU / GB RAM | Triển khai UAT cho `10–15` SV & `3–5` GV, Load Test `30–50` user; dự phòng Local + Cloudflare Tunnel (`0 VNĐ`) |
+| `HW-03` | Hệ quản trị CSDL & Lưu trữ dữ liệu | `3 dịch vụ` | PostgreSQL `16` (dữ liệu quan hệ), Redis `7` (hàng đợi Async Queue), Qdrant Vector DB (`< 50.000` vectors) + phân vùng lưu trữ `5–10 GB` cho tệp `PDF/DOCX` & bản sao lưu | Container / GB lưu trữ | Tự host bằng Docker Volume (`0 VNĐ`); giới hạn theo dung lượng ổ đĩa & RAM máy chủ Pilot |
 
 ### 1.3. Chi tiết Nhóm 3 — Phần mềm, Công cụ & Dữ liệu (Software, APIs & Data)
 
-| Mã tài nguyên | Nhóm con | Tên phần mềm / Dịch vụ / Dữ liệu | Bản quyền / Chi phí | Đơn vị đo | Mục đích & Tham chiếu kỹ thuật |
+| Mã tài nguyên | Nhóm con | Tên phần mềm / Dịch vụ / Dữ liệu | Bản quyền / Chi phí | Đơn vị đo / Dung lượng | Hạn mức, tốc độ gọi / Giấy phép & Mục đích sử dụng |
 | :---: | :--- | :--- | :---: | :---: | :--- |
-| `SW-01` | Công cụ Dev & QLDA | Git, GitHub (Fork repo), GitHub Projects, VS Code, Docker Desktop | Miễn phí (Free / Student) | Tài khoản (`4`) | Quản lý mã nguồn nhánh `nhom01-66httt1`, Issues/Milestones, container hóa |
-| `SW-02` | Stack Backend & FE | Node.js `20.x`, Express `^4.21`, Vite `^6.0`, Python `3.11`, FastAPI `>=0.115` | Mã nguồn mở (MIT/Apache) | Service (`3`) | Core Web API (`:4000`), AI/RAG Service (`:8000`), Web UI (`:5173`) |
-| `SW-03` | Lưu trữ & Hàng đợi | PostgreSQL `16`, Redis `7`, Qdrant Vector DB | Mã nguồn mở (OSS) | Container (`3`) | Dữ liệu quan hệ 5+ bảng, Async Queue (`NF-01`), Vector Store cô lập `project_id` (`NF-03`) |
-| `API-01` | Dịch vụ AI bên thứ ba | LLM API (`gpt-4o-mini` hoặc model tương đương qua Adapter `NF-07`) | Trả theo token (`Pay-as-you-go`) | Token (`1M input/output`) | Sinh câu hỏi mô phỏng Streaming (`NF-02`), follow-up, chấm điểm Rubric JSON (`NF-04`) |
-| `API-02` | Dịch vụ AI bên thứ ba | Embedding API (`text-embedding-3-small` hoặc OSS backup) | Trả theo token | Token (`1M input`) | Tạo vector embedding cho báo cáo ĐATN và kho Rubric chuẩn |
-| `DT-01` | Dữ liệu quy chuẩn Khoa | Bộ Quy chế bảo vệ & Rubric chấm điểm ĐATN mẫu | Nội bộ Khoa cung cấp (`A-01`) | Bộ tài liệu (`1–2` file) | Index vào Knowledge Base chung của RAG (`F-10`) |
-| `DT-02` | Dữ liệu kiểm thử AI Eval | Bộ Gold Dataset báo cáo ĐATN mẫu (`PDF/DOCX` có text selectable, `≤ 20 MB`) | Nội bộ Khoa / SV mẫu (`A-01`) | Báo cáo (`15–20` file) | Đo lường độ bám sát (`Faithfulness`), chống ảo giác & độ lệch điểm (`TD-02`) |
-| `DT-03` | Dữ liệu nghiệp vụ giả lập | File CSV/Excel mẫu danh sách SV/GV, đề tài mẫu, kịch bản test UAT | Nhóm tự chuẩn bị | Bộ dữ liệu (`3–5` file CSV) | Kiểm thử chức năng import (`F-02`), RBAC & Load Test `30–50` user |
+| `SW-01` | Công cụ Dev & QLDA | Git, GitHub (Fork repo), GitHub Projects, VS Code, Docker Desktop | Miễn phí (`0 VNĐ` — Free / Student) | Tài khoản (`4`) | Quản lý mã nguồn nhánh `nhom01-66httt1`, Issues/Milestones, container hóa *(GitHub Actions Free: `2.000 phút/tháng`)* |
+| `SW-02` | Stack Backend & FE | Node.js `20.x`, Express `^4.21`, Vite `^6.0`, Python `3.11`, FastAPI `>=0.115` | Mã nguồn mở (`MIT / Apache 2.0` — `0 VNĐ`) | Service (`3`) | Core Web API (`:4000`), AI/RAG Service (`:8000`), Web UI (`:5173`); không giới hạn bản quyền |
+| `SW-03` | Lưu trữ & Hàng đợi | PostgreSQL `16`, Redis `7`, Qdrant Vector DB | Mã nguồn mở (`OSS` — `0 VNĐ`) | Container (`3`) | Dữ liệu quan hệ 5+ bảng, Async Queue (`NF-01`), Vector Store cô lập `project_id` (`NF-03`) |
+| `API-01` | Dịch vụ AI bên thứ ba | LLM API (`gpt-4o-mini` chính & `gpt-4o` AI Eval qua Adapter `NF-07`) | Trả theo token (`Pay-as-you-go`) | Token (`1M input/output`) | **Hạn mức & tốc độ:** OpenAI Tier 1 (`~500 RPM`, `200.000 TPM`); app chặn cứng `3 phiên/ngày`, `8.000 token/phiên` (`F-18`), mục tiêu `TTFT ≤ 2.5s` (`NF-02`), sinh câu hỏi Streaming & chấm Rubric JSON (`NF-04`) |
+| `API-02` | Dịch vụ AI bên thứ ba | Embedding API (`text-embedding-3-small` hoặc OSS backup) | Trả theo token (`Pay-as-you-go`) | Token (`1M input`) | **Hạn mức & tốc độ:** OpenAI Tier 1 (`~3.000 RPM`, `1.000.000 TPM`); xử lý batch index báo cáo `< 60s` (`NF-01`), chống re-embed trùng bằng `SHA-256` |
+| `DT-01` | Dữ liệu quy chuẩn Khoa | Bộ Quy chế bảo vệ & Rubric chấm điểm ĐATN mẫu | Nội bộ Khoa cung cấp (`0 VNĐ`) | `1–2` file (`~5–10 MB`) | **Giấy phép hợp pháp:** Tài liệu nội bộ phục vụ học phần NCKH (`A-01`); index vào Knowledge Base chung của RAG (`F-10`) |
+| `DT-02` | Dữ liệu kiểm thử AI Eval | Bộ Gold Dataset báo cáo ĐATN mẫu (`PDF/DOCX` text selectable, `≤ 20 MB/file`) | Nội bộ Khoa / SV mẫu (`0 VNĐ`) | `15–20` báo cáo (`~200–400 MB`) | **Giấy phép hợp pháp:** Đồ án đã bảo vệ có sự đồng ý sử dụng nghiên cứu, bắt buộc ẩn danh thông tin SV trước khi index; đo *Faithfulness* & độ lệch điểm (`TD-02`) |
+| `DT-03` | Dữ liệu nghiệp vụ giả lập | File CSV/Excel mẫu danh sách SV/GV, đề tài mẫu, kịch bản test UAT | Nhóm tự sinh (`0 VNĐ`) | `3–5` file CSV (`< 5 MB`) | **Giấy phép hợp pháp:** Dữ liệu giả lập tự tạo (không chứa dữ liệu cá nhân thật); kiểm thử import (`F-02`), RBAC & Load Test `30–50` user |
+
+#### Quy định quản trị tài nguyên miễn phí (`0 VNĐ`) — Giới hạn hạn mức & Phương án thay thế
+
+Tuân thủ nguyên tắc mọi tài nguyên `0 VNĐ` đều phải ghi rõ giới hạn quota và phương án dự phòng khi hết hạn mức:
+
+| Tài nguyên miễn phí (`0 VNĐ`) | Giới hạn hạn mức (Quota / Rate Limit) | Rủi ro khi chạm hạn mức | Phương án thay thế (Fallback Plan) |
+| :--- | :--- | :--- | :--- |
+| **GitHub Free & GitHub Actions** (`SW-01`) | `2.000 phút/tháng` cho private repo *(public repo không giới hạn phút chuẩn)*, lưu trữ artifacts `500 MB` | Hết phút CI khi chạy test lặp lại nhiều lần ở Sprint 4–6 | Giữ repo Fork ở chế độ Public theo quy định môn học; chạy test cục bộ (`npm test`, `pytest`) trước khi push |
+| **Docker Desktop Personal** (`SW-01`) | Miễn phí cho cá nhân/sinh viên; tiêu thụ `2–3 GB RAM` khi chạy đủ 6 container | Máy thành viên `8 GB RAM` bị chậm hoặc thiếu RAM khi bật kèm IDE + trình duyệt | Chỉ chạy 3 container hạ tầng (`postgres`, `redis`, `qdrant`) qua Docker và chạy trực tiếp `backend`/`frontend` bằng Node local |
+| **Server Lab Khoa / Cloudflare Tunnel** (`HW-02`) | Phụ thuộc lịch duyệt phòng máy Khoa; Cloudflare Quick Tunnel không cố định tên miền và phụ thuộc uptime máy trạm nhóm | Không có server công khai kịp Sprint 6 cho tuần UAT Pilot | Kích hoạt **Phương án B**: thuê VPS nội địa (`2 vCPU / 4 GB RAM`, `200.000 VNĐ/tháng`) trong 01 tháng Sprint 6 |
+| **AI API Free Tier dự phòng** *(Google Gemini Free Tier / Groq Llama 3 Free Tier)* | Giới hạn chặt số request/phút (`15–30 RPM`), số request/ngày (`RPD`) và token/phút (`TPM`) | Lỗi `429 Too Many Requests` khi chạy Load Test `30–50` user hoặc AI Eval hàng loạt | Chuyển đổi linh hoạt qua lớp *Model Adapter* (`NF-07`, `LLM_PROVIDER`) về API trả phí `gpt-4o-mini` (`$10.25`) hoặc chạy cục bộ bằng **Ollama** (`qwen2.5:7b`) + embedding miễn phí **`sentence-transformers`** |
+| **Dữ liệu báo cáo nội bộ Khoa** (`DT-02`) | Phụ thuộc thời gian duyệt & cung cấp của Khoa (`A-01`) | Chậm quá Tuần 2 làm nghẽn Sprint 2–3 | Dùng ngay `10–15` báo cáo đồ án công khai từ nguồn học thuật mở CNTT (giấy phép mở/đã ẩn danh) kết hợp Rubric chuẩn Khoa |
 
 ### 1.4. Chi tiết Nhóm 4 — Ngân sách & Dự phòng (Budget & Contingency — Sơ bộ)
 
