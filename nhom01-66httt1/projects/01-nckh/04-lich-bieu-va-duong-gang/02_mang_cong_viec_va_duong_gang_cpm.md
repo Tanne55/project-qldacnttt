@@ -117,8 +117,8 @@ flowchart LR
 
 | Loại nhánh | Chuỗi mã WBS liên tiếp | Tổng thời lượng | `TF` nhỏ nhất | Nhận xét mức rủi ro tiến độ |
 | :--- | :--- | :---: | :---: | :--- |
-| **Đường găng 1 (CP1)** | `1.1.1 → 1.2.1 → 1.2.2 → 1.2.3 → 1.3.1 → 1.3.2 → 1.3.3 → 1.3.4 → 1.4.1 → 1.4.2 → 1.4.4 → 1.5.1 → 1.5.2 → 1.5.3 → 1.6.4` | **`77 ngày`** | **`0`** | Không được phép trễ dù 1 ngày; `1.5.3` là gói xuất báo cáo hội tụ về `1.6.4` |
-| **Đường găng 2 (CP2 — song song nhánh cuối)** | `... → 1.5.2 (FF+2) → 1.6.2 → 1.6.4` | **`77 ngày`** | **`0`** | Rủi ro song song: trễ ở `1.5.3` **hoặc** `1.6.2` đều kéo dài hạn chót dự án |
+| **Đường găng chính (CP1 — nhánh `1.5.3`)** | `1.1.1 → 1.2.1 → (1.2.2 // 1.2.3) → 1.3.1 → 1.3.2 → 1.3.3 → 1.3.4 → 1.4.1 → 1.4.2 → 1.4.4 → 1.5.1 → 1.5.2 → 1.5.3 → 1.6.4` | **`77 ngày`** | **`0`** | Không được phép trễ dù 1 ngày; có nhánh găng song song ở giai đoạn thiết kế (`1.2.2 // 1.2.3`) và `1.5.3` hội tụ về `1.6.4` |
+| **Đường găng song song (CP2 — nhánh `1.6.2`)** | `1.1.1 → 1.2.1 → (1.2.2 // 1.2.3) → ... → 1.5.2 (FF+2) → 1.6.2 → 1.6.4` | **`77 ngày`** | **`0`** | Rủi ro song song ở cả 2 cặp nhánh (`1.2.2 // 1.2.3` và `1.5.3 // 1.6.2` — tạo 4 tổ hợp đường găng); trễ bất kỳ gói nào đều kéo dài hạn chót dự án |
 | **Nhánh cận găng 1** | `1.1.1 → 1.1.2 → 1.2.2 → ...` | `75 ngày` | **`2 ngày`** | Dễ biến thành đường găng mới nếu cấu hình Docker/Git (`1.1.2`) trễ > 2 ngày |
 | **Nhánh dự phòng TB** | `1.2.2 → 1.4.3 → 1.4.4` (`TF = 13`), `1.5.2 → 1.5.4/1.6.1 → 1.6.3 → 1.6.4` (`TF = 15`) | `62–64 ngày` | `13–15 ngày` | Có thể điều chuyển nhân lực hỗ trợ đường găng mà không ảnh hưởng `T_dự án` |
 
@@ -150,7 +150,7 @@ Công thức: $\sigma_{D,i} = \dfrac{\sigma_{E,i}}{\text{Quỹ giờ/tuần}} \t
 | **1.6.4** | `29.0` | `3.67` | `10.50` | `20` | `2.45` | `5.99` |
 | **Tổng trên CP** | — | — | — | **`D_CP = 77`** | — | **`Σσ²_D = 31.93`** |
 
-> *Ghi chú thống kê:* **Chỉ** cộng phương sai của 16 gói nằm trên Đường găng (không cộng 7 gói ngoài đường găng `1.1.2, 1.1.3, 1.3.5, 1.4.3, 1.5.4, 1.6.1, 1.6.3`).
+> *Ghi chú thống kê:* **Chỉ** cộng phương sai của 16 gói nằm trên mạng Đường găng (không cộng 7 gói ngoài đường găng `1.1.2, 1.1.3, 1.3.5, 1.4.3, 1.5.4, 1.6.1, 1.6.3`). Tổng `Σσ²_D = 31.93` được tính từ giá trị chưa làm tròn (`31.9342`; tổng các ô hiển thị 2 chữ số thập phân là `31.92`). Việc cộng gộp cả 2 cặp nhánh găng song song (`1.2.2 // 1.2.3` và `1.5.3 // 1.6.2`) cho cận dưới xác suất an toàn/bảo thủ (`P = 89.23%`); nếu tính theo 1 đường găng đơn có phương sai lớn nhất (`1.2.3` và `1.6.2`) thì `Σσ²_D = 28.48`, `σ_CP = 5.34 ngày`, `Z = +1.31` (`P = 90.52%`).
 
 ### 3.2. Tính Z-score & Kết luận khả thi tiến độ
 
