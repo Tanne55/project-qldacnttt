@@ -24,7 +24,7 @@
 | **S11** | Phương án nén tiến độ (Fast Tracking & Crashing) tác động đúng gói găng; có phân tích rework, tải nguồn lực và CP mới. | ☑ | Giả lập trễ `+7d` trên `1.5.2` (`Z=0.00`, `P=50%`) → kết hợp FT `-2d` + Crashing `-5d` về `77 ngày` (`Z=+1.29`, `P=90.12%`), kiểm tra ngược Utilization `≤ 100%`. |
 | **S12** | Schedule Baseline nằm trong khung thời gian cho phép của học phần và khớp các mốc Milestone. | ☑ | `2026-12-07` → `2027-02-22` (`77 ngày ≤ 84 ngày`, còn 7 ngày đệm trước `2027-02-28`). |
 | **S13** | 100% Issues trên GitHub Projects khớp Start/Target Date với Baseline; gắn nhãn `critical-path`; có ảnh `roadmap_baseline.png`. | ☑ | Đã đồng bộ **23/23** `Start Date`/`Target Date` trên GitHub Project `#5`, tạo & gắn nhãn `critical-path` (`#B60205`) cho **16/16** Issues găng, cập nhật `Due Date` **6/6** Milestones và lưu [`images/roadmap_baseline.png`](./images/roadmap_baseline.png). |
-| **S14** | 100% thành viên tham gia xây dựng/rà soát lịch biểu và có ít nhất 01 commit mang mã `[task04]`. | ☑ | Đã ghi nhận commit `[task04]` của `Tanne55` (`250fe1b`), `AnhDungz6` (`2c7d68d`) và `huyhayhoi123` (`2e76cb2`); đang chờ `nguyentheluan608` tại Mục 3. |
+| **S14** | 100% thành viên tham gia xây dựng/rà soát lịch biểu và có ít nhất 01 commit mang mã `[task04]`. | ☑ | Đã ghi nhận đủ 4/4 commit `[task04]` của `Tanne55` (`250fe1b`), `AnhDungz6` (`2c7d68d`), `huyhayhoi123` (`2e76cb2`) và `nguyentheluan608` (commit hiện tại) tại Mục 3. |
 | **S15** | Không commit lên `main`, không sửa tệp gốc của kho lưu trữ, không đẩy tệp rác (`~$*`, `.zip`, build). | ☑ | Thực hiện trên nhánh `nhom01-66httt1`, chỉ thêm thư mục `04-lich-bieu-va-duong-gang/`. |
 
 ---
@@ -106,7 +106,7 @@ git push origin nhom01-66httt1
 | 1 | Nguyễn Duy Tân | `Tanne55` | ☑ | `docs(nhom01-66httt1): [task04] lap mang PDM, tinh CPM, Z-score va dong bo GitHub Roadmap` | `250fe1b` |
 | 2 | Phạm Anh Dũng | `AnhDungz6` | ☑ | `docs(nhom01-66httt1): [task04] sua nhanh song song 1.2.2//1.2.3 tren duong gang va bo sung ghi chu phuong sai PERT-CPM` | `2c7d68d` |
 | 3 | Trịnh Quang Huy | `huyhayhoi123` | ☑ | `docs(nhom01-66httt1): [task04] ra soat bieu do Gantt, toi uu tien do va cap nhat checklist` | `2e76cb2` |
-| 4 | Nguyễn Thế Luân | `nguyentheluan608` | ☐ | `docs(nhom01-66httt1): [task04] ...` | *(điền sau khi push)* |
+| 4 | Nguyễn Thế Luân | `nguyentheluan608` | ☑ | `docs(nhom01-66httt1): [task04] ra soat quy doi Effort-Duration va quan he PDM tep 01` | *(commit hiện tại)* |
 
 ---
 
@@ -118,8 +118,8 @@ git push origin nhom01-66httt1
 | 2. Tính đúng CPM (`ES, EF, LS, LF, TF, FF`), xác định Đường găng & sơ đồ Mermaid PDM | `3.0` | `3.0` | |
 | 3. Phân tích PERT–CPM (`σ_CP`, Z-score) & Giả lập nén tiến độ (Fast Tracking / Crashing) | `2.0` | `2.0` | |
 | 4. Biểu đồ Mermaid Gantt khớp CPM & Đồng bộ GitHub Roadmap + nhãn `critical-path` | `1.5` | `1.5` | |
-| 5. Checklist S01–S15 đầy đủ minh chứng & Kỷ luật Git (`[task04]`, 100% thành viên) | `1.5` | *(chờ commit Luân)* | |
-| **Tổng điểm Bài thực hành 04** | **`10.0`** | | |
+| 5. Checklist S01–S15 đầy đủ minh chứng & Kỷ luật Git (`[task04]`, 100% thành viên) | `1.5` | `1.5` | |
+| **Tổng điểm Bài thực hành 04** | **`10.0`** | **`10.0`** | |
 
 ---
 

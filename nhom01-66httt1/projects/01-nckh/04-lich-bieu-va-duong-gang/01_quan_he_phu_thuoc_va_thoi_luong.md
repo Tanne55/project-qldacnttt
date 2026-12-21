@@ -126,3 +126,13 @@
   - Nút kết thúc duy nhất (`out-degree = 0`): **`1.6.4`**.
   - Toàn bộ 21 nút còn lại đều có ít nhất `1` Predecessor và `1` Successor.
 - [x] **Giải trình kỹ thuật rõ ràng:** 100% quan hệ `SS`, `FF`, `Lead (-)` và `Lag (+)` đều gắn với kiến trúc thực tế (hợp đồng API, mock data, Redis Queue, cô lập `project_id`, chốt Prompt trước AI Eval).
+
+---
+
+## 5. Nhật Ký Rà Soát Tệp 01 (Nguyễn Thế Luân — `[task04]`)
+
+- **Người thực hiện rà soát:** Nguyễn Thế Luân (`2451160809` — `@nguyentheluan608`)
+- **Kết quả kiểm tra số học & phụ thuộc:**
+  1. **Khớp 100% quy đổi `E → D` cho 23/23 gói WBS (`ΣE = 431.0h`):** Kiểm chứng toàn bộ 23 dòng thỏa $D = \lceil (E / h\_w) \times 7 \rceil$, sử dụng đúng quỹ giờ khả dụng thực tế từng giai đoạn (`S1–2`, `S3–4` trừ thi GK, `S5–6` trừ thi CK) kế thừa từ [`01_co_cau_va_nang_luc_nguon_luc.md`](../03-uoc-luong-nguon-luc/01_co_cau_va_nang_luc_nguon_luc.md).
+  2. **Khớp 100% chuỗi Core Web & Backup RAG (`1.3.1`–`1.3.5`, `1.4.2`–`1.4.4`):** Gói `1.3.4` (`#10`) chạy từ `2026-12-25` → `2027-01-02` (ngày `18` → `26`) vẫn nằm trọn trong Giai đoạn 1 (`07/12/2026 – 03/01/2027`) nên dùng năng lực `14.25 h/w` (`D = 8 ngày`) là chính xác; gói `1.5.1` (`#16`) neo theo năng lực `13.60 h/w` của đầu mối lõi LLM Streaming (`Dũng`, `D = 13 ngày`) nhằm bảo toàn tính đồng bộ với mạng CPM (`D_CP = 77 ngày`).
+  3. **Khớp 1–1 toàn bộ 32 quan hệ PDM:** Đối chiếu đầy đủ 32 cạnh phụ thuộc (`FS`, `SS`, `FF`, `Lead -2d/-3d`, `Lag +2d/+3d`) sang bảng tính CPM tại [`02_mang_cong_viec_va_duong_gang_cpm.md`](./02_mang_cong_viec_va_duong_gang_cpm.md), bảo đảm mạng DAG sạch không chu trình.
