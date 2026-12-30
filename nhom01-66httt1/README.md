@@ -20,6 +20,7 @@ Dự án xây dựng nền tảng quản lý quy trình Đồ án tốt nghiệp
   - [`04_raci_va_kiem_soat_pham_vi.md`](./projects/01-nckh/01-pham-vi-du-an/04_raci_va_kiem_soat_pham_vi.md)
   - Tài liệu phân tích gốc: [`Phan-tich-du-an-QLDA-LLM-RAG.md`](./projects/01-nckh/01-pham-vi-du-an/tai_lieu_nckh_goc/Phan-tich-du-an-QLDA-LLM-RAG.md)
 - Nhiệm vụ 02 — Quản trị tác vụ trên GitHub Projects (`projects/01-nckh/02-github-projects/`):
+  - GitHub Project công khai: [`nhom01-66httt1 - QLDA ĐATN (LLM & RAG)`](https://github.com/users/Tanne55/projects/5)
   - [`01_cau_hinh_github_project.md`](./projects/01-nckh/02-github-projects/01_cau_hinh_github_project.md)
   - [`02_bang_anh_xa_wbs_issues.md`](./projects/01-nckh/02-github-projects/02_bang_anh_xa_wbs_issues.md)
   - [`03_phan_cong_va_can_bang_tai.md`](./projects/01-nckh/02-github-projects/03_phan_cong_va_can_bang_tai.md)
@@ -28,16 +29,17 @@ Dự án xây dựng nền tảng quản lý quy trình Đồ án tốt nghiệp
   - [`02_bang_uoc_luong_pert_wbs.md`](./projects/01-nckh/03-uoc-luong-nguon-luc/02_bang_uoc_luong_pert_wbs.md)
   - [`03_danh_gia_va_can_bang_nguon_luc.md`](./projects/01-nckh/03-uoc-luong-nguon-luc/03_danh_gia_va_can_bang_nguon_luc.md)
   - [`04_checklist_kiem_tra_uoc_luong.md`](./projects/01-nckh/03-uoc-luong-nguon-luc/04_checklist_kiem_tra_uoc_luong.md)
-- Nhiệm vụ 02 — Quản lý dự án trên GitHub Projects (`projects/01-nckh/02-github-projects/`):
-  - GitHub Project công khai: [`nhom01-66httt1 - QLDA ĐATN (LLM & RAG)`](https://github.com/users/Tanne55/projects/5)
-  - [`01_cau_hinh_github_project.md`](./projects/01-nckh/02-github-projects/01_cau_hinh_github_project.md)
-  - [`02_bang_anh_xa_wbs_issues.md`](./projects/01-nckh/02-github-projects/02_bang_anh_xa_wbs_issues.md)
-  - [`03_phan_cong_va_can_bang_tai.md`](./projects/01-nckh/02-github-projects/03_phan_cong_va_can_bang_tai.md)
-- Nhiệm vụ 03 — Ước lượng & đánh giá nguồn lực (`projects/01-nckh/03-uoc-luong-nguon-luc/`):
-  - [`01_co_cau_va_nang_luc_nguon_luc.md`](./projects/01-nckh/03-uoc-luong-nguon-luc/01_co_cau_va_nang_luc_nguon_luc.md)
-  - [`02_bang_uoc_luong_pert_wbs.md`](./projects/01-nckh/03-uoc-luong-nguon-luc/02_bang_uoc_luong_pert_wbs.md)
-  - [`03_danh_gia_va_can_bang_nguon_luc.md`](./projects/01-nckh/03-uoc-luong-nguon-luc/03_danh_gia_va_can_bang_nguon_luc.md)
-  - [`04_checklist_kiem_tra_uoc_luong.md`](./projects/01-nckh/03-uoc-luong-nguon-luc/04_checklist_kiem_tra_uoc_luong.md)
+- Nhiệm vụ 04 — Lập lịch biểu, Đường găng (CPM) & Tối ưu tiến độ (`projects/01-nckh/04-lich-bieu-va-duong-gang/`):
+  - [`01_quan_he_phu_thuoc_va_thoi_luong.md`](./projects/01-nckh/04-lich-bieu-va-duong-gang/01_quan_he_phu_thuoc_va_thoi_luong.md)
+  - [`02_mang_cong_viec_va_duong_gang_cpm.md`](./projects/01-nckh/04-lich-bieu-va-duong-gang/02_mang_cong_viec_va_duong_gang_cpm.md)
+  - [`03_bieu_do_gantt_va_toi_uu_tien_do.md`](./projects/01-nckh/04-lich-bieu-va-duong-gang/03_bieu_do_gantt_va_toi_uu_tien_do.md)
+  - [`04_checklist_kiem_tra_lich_bieu.md`](./projects/01-nckh/04-lich-bieu-va-duong-gang/04_checklist_kiem_tra_lich_bieu.md)
+- Đồ án Cuối kỳ CSE392 (`projects/01-nckh/05-do-an-cuoi-ky/`):
+  - [`01_tong_hop_du_an_va_baseline.md`](./projects/01-nckh/05-do-an-cuoi-ky/01_tong_hop_du_an_va_baseline.md)
+  - [`02_chi_phi_evm_va_rui_ro.md`](./projects/01-nckh/05-do-an-cuoi-ky/02_chi_phi_evm_va_rui_ro.md)
+  - [`03_chat_luong_va_truyen_thong.md`](./projects/01-nckh/05-do-an-cuoi-ky/03_chat_luong_va_truyen_thong.md)
+  - [`04_ho_so_goi_thau_rut_gon.md`](./projects/01-nckh/05-do-an-cuoi-ky/04_ho_so_goi_thau_rut_gon.md)
+  - [`05_danh_gia_dong_du_an_va_checklist.md`](./projects/01-nckh/05-do-an-cuoi-ky/05_danh_gia_dong_du_an_va_checklist.md)
 - Kế hoạch & Môi trường phát triển (`docs/02_ke_hoach/`):
   - [`git_workflow_va_moi_truong_dev.md`](./docs/02_ke_hoach/git_workflow_va_moi_truong_dev.md) *(WBS 1.1.2 — Git workflow, cấu trúc `src/` & Docker nền)*
 

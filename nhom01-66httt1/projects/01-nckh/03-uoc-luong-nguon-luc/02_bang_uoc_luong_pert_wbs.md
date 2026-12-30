@@ -163,6 +163,31 @@ Từ $E_{\text{dự án}} = 431.0\text{ giờ}$ và $SD_{\text{dự án}} = \sqr
 
 > **Tổng hợp cảnh báo rủi ro tiến độ (`C06`):** Có **07/23 gói công việc** mang độ bất định cao (`SD >= 3.00h`, biên độ `P - O` từ `18h` đến `22h`), gồm: `1.4.1`, `1.4.2`, `1.4.4`, `1.5.1`, `1.5.2`, `1.6.2` (`SD = 3.00h`) và cao nhất là `1.6.4` (`SD = 3.67h`). Nhóm kiểm soát nhóm gói này bằng **Quỹ dự phòng rủi ro 15% (`64.65h`)**, bố trí **Pair Work chống SPOF** ở Tệp `03` và giữ tải cơ sở ở `Sprint 5–6` dưới `67%` để tạo đệm hấp thụ trễ hạn.
 
+#### 2.5.1. Nguồn tham khảo định mức & Minh họa phân rã thời gian chi tiết *(Bổ sung theo góp ý phản biện GV)*
+
+Để làm rõ cơ sở chia thời gian cho từng gói công việc (thay vì ước lượng cảm tính), nhóm kết hợp **03 nguồn tham chiếu định mức**:
+1. **Chuẩn phương pháp luận (*PMI PMBOK Guide, 7th Ed.*):** Áp dụng đồng thời *Analogous Estimating* (đối chiếu tương đồng), *Parametric Estimating* (định mức theo số màn hình/endpoint/test case) và *Three-Point PERT* ($E = (O + 4M + P)/6$) kèm *Focus Factor* `0.75–0.80` cho nhóm sinh viên.
+2. **Dữ liệu thực nghiệm nội bộ (*Historical Baseline* của nhóm):** Đo thực tế gói `1.1.2` (`#2` — dựng `docker-compose.yml` 6 container + `init.sql` 5 bảng + Git workflow) hết **`11.5 giờ`**, sát với $E = 12.0h$ (sai lệch `< 5%`), làm mốc hiệu chuẩn tốc độ code của nhóm.
+3. **Định mức năng suất kỹ thuật (*COCOMO II / ISBSG Productivity Benchmark* & tài liệu thực hành *FastAPI / Qdrant / Express*):** Với trình độ Sinh viên năm 3–4 / Fresher IT, định mức trung bình là `1.5–2.5 giờ / REST endpoint CRUD + validation`, `1.5–2.0 giờ / màn hình UI Responsive`, và hệ số bất định kỹ thuật `1.4×–1.6×` cho các tác vụ AI/RAG mới (xử lý PDF tiếng Việt, chunking, tinh chỉnh prompt).
+
+**Minh họa phân rã thời gian cụ thể cho 02 gói điển hình:**
+
+- **Ví dụ 1 — Gói `1.3.1` (`#7` — Xác thực JWT & Phân quyền RBAC 3 vai trò: `O = 12h`, `M = 16h`, `P = 20h`, `E = 16.0h`):**
+  1. Thiết kế bảng `users`, `roles`, seed tài khoản mẫu (`Student/Lecturer/Admin`) trên PostgreSQL: **`2.0h`** *(tham chiếu thực nghiệm gói `1.1.2`)*.
+  2. Xây dựng 04 REST API (`POST /auth/login`, `/auth/register`, `/auth/refresh`, `GET /auth/me`) trên Express (`~1.1h/endpoint` theo benchmark CRUD): **`4.5h`**.
+  3. Viết Middleware xác thực JWT & phân quyền RBAC 3 vai trò + chặn truy cập chéo: **`2.5h`**.
+  4. Dựng giao diện đăng nhập, lưu token an toàn & Protected Routes trên Vite Frontend: **`4.5h`**.
+  5. Viết test case kiểm thử phân quyền (Jest/Supertest) & sửa lỗi phát sinh: **`2.5h`**.
+  → **Tổng kịch bản khả dĩ nhất `M = 16.0h`** (biên độ `O = 12h` nếu tái sử dụng template auth sẵn; `P = 20h` nếu phát sinh lỗi CORS/refresh token).
+
+- **Ví dụ 2 — Gói `1.4.1` (`#12` — Pipeline Parser PDF/DOCX tiếng Việt & Hàng đợi Redis Queue: `O = 14h`, `M = 20h`, `P = 32h`, `E = 21.0h`):**
+  1. Thiết lập Redis Queue & Background Worker trên FastAPI (`ai-service`): **`3.5h`** *(tham chiếu tài liệu FastAPI BackgroundTasks / Celery-RQ)*.
+  2. Tích hợp `PyMuPDF` (`fitz`) và `python-docx` trích xuất văn bản giữ nguyên metadata `page_number` & đề mục cho báo cáo `50–100 trang`: **`6.0h`**.
+  3. Chuẩn hóa Unicode tiếng Việt (NFC), lọc header/footer lặp & xử lý bảng biểu/lỗi MIME: **`4.5h`**.
+  4. Đồng bộ trạng thái job (`Pending → Processing → Ready / Failed`) qua webhook/API về Core Web (`:4000`): **`3.5h`**.
+  5. Đo hiệu năng thực tế đảm bảo `< 60s / báo cáo` (`NF-01`) & ghi log lỗi: **`2.5h`**.
+  → **Tổng kịch bản khả dĩ nhất `M = 20.0h`**; áp dụng hệ số rủi ro kỹ thuật `1.6×` cho PDF tiếng Việt phức tạp/lỗi font nên **`P = 32.0h`**, cho ra **`E = (14 + 4×20 + 32)/6 = 21.0h`**.
+
 ---
 
 ## 3. Dự Toán Chi Phí Hạ Tầng, Phần Mềm & Dịch Vụ AI API (Chi Phí Thực Chi — Out-of-Pocket)

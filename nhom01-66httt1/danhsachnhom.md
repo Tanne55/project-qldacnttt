@@ -51,11 +51,28 @@ nhom01-66httt1/
 │       │       ├── table_view.png
 │       │       ├── milestones_view.png
 │       │       └── issue_sample.png
-│       └── 03-uoc-luong-nguon-luc/                      # Nhiệm vụ 03: Ước lượng PERT & Đánh giá nguồn lực
-│           ├── 01_co_cau_va_nang_luc_nguon_luc.md
-│           ├── 02_bang_uoc_luong_pert_wbs.md
-│           ├── 03_danh_gia_va_can_bang_nguon_luc.md
-│           └── 04_checklist_kiem_tra_uoc_luong.md
+│       ├── 03-uoc-luong-nguon-luc/                      # Nhiệm vụ 03: Ước lượng PERT & Đánh giá nguồn lực
+│       │   ├── 01_co_cau_va_nang_luc_nguon_luc.md
+│       │   ├── 02_bang_uoc_luong_pert_wbs.md
+│       │   ├── 03_danh_gia_va_can_bang_nguon_luc.md
+│       │   └── 04_checklist_kiem_tra_uoc_luong.md
+│       ├── 04-lich-bieu-va-duong-gang/                  # Nhiệm vụ 04: Mạng PDM, Đường găng CPM & Gantt
+│       │   ├── 01_quan_he_phu_thuoc_va_thoi_luong.md
+│       │   ├── 02_mang_cong_viec_va_duong_gang_cpm.md
+│       │   ├── 03_bieu_do_gantt_va_toi_uu_tien_do.md
+│       │   ├── 04_checklist_kiem_tra_lich_bieu.md
+│       │   └── images/
+│       │       └── roadmap_baseline.png
+│       └── 05-do-an-cuoi-ky/                            # Đồ án Cuối kỳ CSE392 (Baseline, EVM, QA/QC, HSMT, Đóng dự án)
+│           ├── 01_tong_hop_du_an_va_baseline.md
+│           ├── 02_chi_phi_evm_va_rui_ro.md
+│           ├── 03_chat_luong_va_truyen_thong.md
+│           ├── 04_ho_so_goi_thau_rut_gon.md
+│           ├── 05_danh_gia_dong_du_an_va_checklist.md
+│           ├── slide_bao_ve_cuoi_ky.pdf
+│           └── images/
+│               ├── board_final.png
+│               └── roadmap_final.png
 └── src/                                                 # Khung mã nguồn sản phẩm & Docker Compose 6 dịch vụ
     ├── .env.example                                     # Tệp mẫu cấu hình biến môi trường
     ├── docker-compose.yml                               # Cấu hình khởi chạy 6 container nền của hệ thống
@@ -99,6 +116,8 @@ nhom01-66httt1/
    - **Nhiệm vụ 01 (Phạm vi, WBS, RACI):** `01-pham-vi-du-an/`
    - **Nhiệm vụ 02 (GitHub Projects, Issues, Views):** `02-github-projects/` và bảng trực tuyến tại `https://github.com/users/Tanne55/projects/5`
    - **Nhiệm vụ 03 (Ước lượng PERT & Cân bằng nguồn lực):** `03-uoc-luong-nguon-luc/`
+   - **Nhiệm vụ 04 (Lập lịch biểu, PDM/CPM & Gantt):** `04-lich-bieu-va-duong-gang/`
+   - **Đồ án Cuối kỳ CSE392 (Baseline, EVM, Risk, QA/QC, HSMT & Đóng dự án):** `05-do-an-cuoi-ky/`
 
 #### B. Cài đặt và khởi chạy khung mã nguồn (`src/`) bằng Docker Compose
 ```bash
